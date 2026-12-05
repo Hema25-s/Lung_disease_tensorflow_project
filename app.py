@@ -8,8 +8,7 @@ from werkzeug.utils import secure_filename
 app = Flask(__name__, template_folder='Templates')
 
 # Load trained CNN model
-model = load_model('skin_disease_cnn.keras')
-
+model = load_model('lungs_disease_cnn.keras')
 # Skin disease classes based on your folder structure
 class_names = [
     'NORMAL',
