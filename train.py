@@ -76,8 +76,7 @@ model = Sequential([
 
     Dropout(0.5),
 
-    Dense(10, activation='softmax')
-
+    Dense(2, activation='softmax')
 ])
 
 
