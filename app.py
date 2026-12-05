@@ -5,6 +5,20 @@ import numpy as np
 import os
 from werkzeug.utils import secure_filename
 
+import os
+from tensorflow.keras.models import load_model
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+MODEL_PATH = os.path.join(
+    BASE_DIR,
+    "lungs_disease_cnn.keras"
+)
+
+print("Model path:", MODEL_PATH)
+print("Model exists:", os.path.exists(MODEL_PATH))
+
+model = load_model(MODEL_PATH)
 app = Flask(__name__, template_folder='Templates')
 
 # Load trained CNN model
