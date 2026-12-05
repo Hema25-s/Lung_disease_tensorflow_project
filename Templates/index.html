@@ -1,0 +1,657 @@
+\<!DOCTYPE html>
+
+\<html lang="en">
+
+\<head>     \<meta charset="UTF-8">     \<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+```
+<title>Lung Disease Detection | AI Medical System</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Inter', sans-serif;
+        min-height: 100vh;
+        background: #071426;
+        color: #ffffff;
+    }
+
+    /* NAVBAR */
+
+    .navbar {
+        width: 100%;
+        padding: 22px 8%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: rgba(12, 31, 54, 0.95);
+        border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 21px;
+        font-weight: 800;
+        color: #ffffff;
+    }
+
+    .logo-icon {
+        width: 42px;
+        height: 42px;
+        background: linear-gradient(135deg, #00c6ff, #0072ff);
+        border-radius: 12px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 23px;
+    }
+
+    .nav-tag {
+        color: #54d9ff;
+        border: 1px solid rgba(84,217,255,0.3);
+        padding: 9px 18px;
+        border-radius: 30px;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 1px;
+    }
+
+    /* MAIN SECTION */
+
+    .main {
+        min-height: 85vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 55px 20px;
+        background:
+            radial-gradient(circle at 15% 20%, rgba(0,140,255,0.15), transparent 35%),
+            radial-gradient(circle at 85% 80%, rgba(0,220,200,0.10), transparent 35%);
+    }
+
+    .wrapper {
+        width: 100%;
+        max-width: 1100px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 45px;
+        align-items: center;
+    }
+
+    /* LEFT CONTENT */
+
+    .left-content {
+        animation: slideLeft 0.8s ease;
+    }
+
+    .badge {
+        display: inline-block;
+        padding: 10px 17px;
+        border-radius: 30px;
+        background: rgba(0,198,255,0.10);
+        border: 1px solid rgba(0,198,255,0.25);
+        color: #45d5ff;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        margin-bottom: 25px;
+    }
+
+    .left-content h1 {
+        font-size: 48px;
+        line-height: 1.2;
+        font-weight: 800;
+        margin-bottom: 22px;
+    }
+
+    .highlight {
+        background: linear-gradient(90deg, #00d4ff, #00f5c4);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .description {
+        color: #a8bacd;
+        font-size: 15px;
+        line-height: 1.9;
+        margin-bottom: 30px;
+        max-width: 470px;
+    }
+
+    .features {
+        display: flex;
+        flex-direction: column;
+        gap: 17px;
+    }
+
+    .feature {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        color: #d5e4f1;
+        font-size: 14px;
+    }
+
+    .feature-icon {
+        width: 35px;
+        height: 35px;
+        border-radius: 10px;
+        background: rgba(0,198,255,0.12);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    /* RIGHT CARD */
+
+    .upload-card {
+        background: linear-gradient(
+            145deg,
+            rgba(20,45,72,0.98),
+            rgba(12,29,50,0.98)
+        );
+
+        border: 1px solid rgba(100,200,255,0.18);
+        border-radius: 25px;
+        padding: 35px;
+        box-shadow: 0 25px 70px rgba(0,0,0,0.35);
+        animation: slideRight 0.8s ease;
+    }
+
+    .card-header {
+        margin-bottom: 25px;
+    }
+
+    .card-header h2 {
+        font-size: 23px;
+        margin-bottom: 10px;
+    }
+
+    .card-header p {
+        color: #8fa9bf;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    /* UPLOAD BOX */
+
+    .upload-box {
+        border: 2px dashed rgba(0,198,255,0.45);
+        border-radius: 18px;
+        background: rgba(0,198,255,0.04);
+        padding: 35px 20px;
+        text-align: center;
+        transition: 0.3s;
+    }
+
+    .upload-box:hover {
+        border-color: #00d4ff;
+        background: rgba(0,198,255,0.09);
+    }
+
+    .upload-icon {
+        font-size: 48px;
+        margin-bottom: 18px;
+    }
+
+    .upload-box h3 {
+        font-size: 17px;
+        margin-bottom: 10px;
+    }
+
+    .upload-box p {
+        font-size: 12px;
+        color: #8fa9bf;
+        margin-bottom: 22px;
+    }
+
+    input[type="file"] {
+        display: none;
+    }
+
+    .choose-btn {
+        display: inline-block;
+        padding: 12px 24px;
+        background: linear-gradient(135deg, #00c6ff, #0072ff);
+        border-radius: 10px;
+        color: white;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .choose-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(0,198,255,0.25);
+    }
+
+    /* IMAGE PREVIEW */
+
+    #preview {
+        display: none;
+        width: 220px;
+        height: 220px;
+        object-fit: contain;
+        margin: 22px auto 0;
+        border-radius: 15px;
+        border: 2px solid #00c6ff;
+        background: #071426;
+    }
+
+    /* BUTTON */
+
+    .predict-btn {
+        width: 100%;
+        margin-top: 25px;
+        padding: 16px;
+        border: none;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #00c6ff, #0072ff);
+        color: white;
+        font-size: 15px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .predict-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(0,114,255,0.3);
+    }
+
+    /* RESULT */
+
+    .result {
+        margin-top: 25px;
+        padding: 22px;
+        background: rgba(0,198,255,0.08);
+        border: 1px solid rgba(0,198,255,0.25);
+        border-radius: 16px;
+        text-align: center;
+        animation: fadeIn 0.6s ease;
+    }
+
+    .result h3 {
+        color: #51dfff;
+        font-size: 14px;
+        margin-bottom: 15px;
+    }
+
+    .result p {
+        font-size: 22px;
+        font-weight: 800;
+        color: #ffffff;
+        margin-top: 12px;
+    }
+
+    .result img {
+        width: 180px;
+        height: 180px;
+        object-fit: contain;
+        border-radius: 12px;
+        border: 2px solid #00c6ff;
+        background: #071426;
+    }
+
+    /* FOOTER */
+
+    footer {
+        padding: 25px;
+        text-align: center;
+        background: #0c1f36;
+        border-top: 1px solid rgba(255,255,255,0.08);
+    }
+
+    footer p {
+        color: #7890a8;
+        font-size: 12px;
+        line-height: 1.8;
+    }
+
+    .medical-note {
+        max-width: 750px;
+        margin: 10px auto 0;
+    }
+
+    /* ANIMATIONS */
+
+    @keyframes slideLeft {
+        from {
+            opacity: 0;
+            transform: translateX(-30px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    @keyframes slideRight {
+        from {
+            opacity: 0;
+            transform: translateX(30px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(15px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width: 850px) {
+
+        .wrapper {
+            grid-template-columns: 1fr;
+            max-width: 600px;
+        }
+
+        .left-content {
+            text-align: center;
+        }
+
+        .description {
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .features {
+            align-items: center;
+        }
+
+        .left-content h1 {
+            font-size: 38px;
+        }
+    }
+
+    @media(max-width: 500px) {
+
+        .navbar {
+            padding: 17px 5%;
+        }
+
+        .logo {
+            font-size: 16px;
+        }
+
+        .nav-tag {
+            font-size: 10px;
+            padding: 8px 10px;
+        }
+
+        .left-content h1 {
+            font-size: 32px;
+        }
+
+        .upload-card {
+            padding: 22px;
+        }
+
+    }
+
+</style>
+```
+
+\</head>
+
+\<body>
+
+```
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+    <div class="logo">
+
+        <div class="logo-icon">🫁</div>
+
+        <span>LungCare AI</span>
+
+    </div>
+
+    <div class="nav-tag">
+        AI MEDICAL SYSTEM
+    </div>
+
+</nav>
+
+
+<!-- MAIN CONTENT -->
+
+<section class="main">
+
+    <div class="wrapper">
+
+
+        <!-- LEFT SECTION -->
+
+        <div class="left-content">
+
+            <div class="badge">
+                ✦ ARTIFICIAL INTELLIGENCE POWERED
+            </div>
+
+            <h1>
+                Smart Lung Disease
+                <span class="highlight">Detection</span>
+            </h1>
+
+            <p class="description">
+
+                An AI-powered deep learning application designed
+                to classify lung images using a Convolutional
+                Neural Network (CNN).
+
+                Upload your image to view the model's prediction.
+
+            </p>
+
+
+            <div class="features">
+
+                <div class="feature">
+
+                    <div class="feature-icon">🧠</div>
+
+                    <span>CNN-Based Image Classification</span>
+
+                </div>
+
+                <div class="feature">
+
+                    <div class="feature-icon">⚡</div>
+
+                    <span>Automated Image Analysis</span>
+
+                </div>
+
+                <div class="feature">
+
+                    <div class="feature-icon">🔬</div>
+
+                    <span>Deep Learning Prediction System</span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT SECTION -->
+
+        <div class="upload-card">
+
+            <div class="card-header">
+
+                <h2>Upload Your Image</h2>
+
+                <p>
+                    Select a lung image to start the
+                    AI-powered classification process.
+                </p>
+
+            </div>
+
+
+            <form method="POST" enctype="multipart/form-data">
+
+                <div class="upload-box">
+
+                    <div class="upload-icon">📤</div>
+
+                    <h3>Choose Your Image</h3>
+
+                    <p>
+                        Supported formats: JPG, JPEG, PNG
+                    </p>
+
+                    <label for="image" class="choose-btn">
+                        Browse Image
+                    </label>
+
+                    <input
+                        type="file"
+                        name="image"
+                        id="image"
+                        accept="image/png,image/jpeg"
+                        required
+                        onchange="previewImage(event)"
+                    >
+
+                    <img id="preview" alt="Image Preview">
+
+                </div>
+
+
+                <button type="submit" class="predict-btn">
+                    ✨ Analyze Image
+                </button>
+
+            </form>
+
+
+            <!-- UPLOADED IMAGE -->
+
+            {% if image_path %}
+
+                <div class="result">
+
+                    <h3>📷 Uploaded Image</h3>
+
+                    <img
+                        src="{{ image_path }}"
+                        alt="Uploaded Lung Image"
+                    >
+
+                </div>
+
+            {% endif %}
+
+
+            <!-- PREDICTION RESULT -->
+
+            {% if prediction %}
+
+                <div class="result">
+
+                    <h3>🩺 AI PREDICTION RESULT</h3>
+
+                    <p>
+                        {{ prediction | replace('_', ' ') | title }}
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p>
+        © 2026 LungCare AI | CNN Deep Learning Project
+    </p>
+
+    <p class="medical-note">
+
+        This application is developed for educational and research
+        purposes only. Its predictions are not a medical diagnosis.
+        Please consult a qualified healthcare professional for
+        medical interpretation.
+
+    </p>
+
+</footer>
+
+
+<!-- IMAGE PREVIEW SCRIPT -->
+
+<script>
+
+    function previewImage(event) {
+
+        const preview = document.getElementById("preview");
+
+        const file = event.target.files[0];
+
+        if (file) {
+
+            if (!file.type.startsWith("image/")) {
+
+                alert("Please select a valid image file.");
+
+                event.target.value = "";
+
+                preview.style.display = "none";
+
+                return;
+
+            }
+
+            preview.src = URL.createObjectURL(file);
+
+            preview.style.display = "block";
+
+        }
+
+    }
+
+</script>
+```
+
+\</body>
+
+\</html>
